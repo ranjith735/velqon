@@ -1,0 +1,7 @@
+{
+  "id": "13-cron-matcher",
+  "difficulty": "HARD",
+  "name": "simple-cron-matcher",
+  "requirement": "Build a Java 21 Maven CronMatcher parsing 5-field cron expressions (minute, hour, day, month, weekday) supporting *, */n, ranges a-b, and lists a,b,c with matches(LocalDateTime), plus JUnit 5 tests.",
+  "expectedBehavior": "Validates field bounds, evaluates step/range/list syntax, and matches LocalDateTime accurately."
+}

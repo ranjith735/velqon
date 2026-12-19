@@ -1,0 +1,7 @@
+{
+  "id": "01-calculator",
+  "difficulty": "EASY",
+  "name": "calculator-service",
+  "requirement": "Build a Java 21 Maven Calculator class supporting add, subtract, multiply, divide (throwing IllegalArgumentException on division by zero), and JUnit 5 tests.",
+  "expectedBehavior": "All four arithmetic operations return accurate results and divide by zero throws IllegalArgumentException."
+}

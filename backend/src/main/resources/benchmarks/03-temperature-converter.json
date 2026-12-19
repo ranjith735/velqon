@@ -1,0 +1,7 @@
+{
+  "id": "03-temperature-converter",
+  "difficulty": "EASY",
+  "name": "temperature-converter",
+  "requirement": "Build a Java 21 Maven TemperatureConverter supporting Celsius, Fahrenheit, and Kelvin conversions with validation against below-absolute-zero values, plus JUnit 5 tests.",
+  "expectedBehavior": "Converts accurately within 0.001 tolerance and rejects temperatures below -273.15C / 0K."
+}

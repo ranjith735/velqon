@@ -1,0 +1,18 @@
+﻿"id","difficulty","attempt","firstAttemptPassed","passedAfterRetries","retriesUsed","coveragePercent","analyzeMs","generateMs","testMs","debugMs","totalMs","failureReason"
+"01-calculator","EASY","1","True","True","0","0.0","10544","3641","7225","1","21428",""
+"02-palindrome","EASY","1","False","True","1","0.0","1525","12242","5215","13906","32889",""
+"03-temperature-converter","EASY","1","True","True","0","0.0","1781","13183","6180","0","21145",""
+"04-password-validator","EASY","1","True","True","0","0.0","13600","12160","4755","0","30515",""
+"05-stack-queue","EASY","1","True","True","0","0.0","5801","7619","4584","0","18005",""
+"06-shopping-cart","MEDIUM","1","True","True","0","0.0","15073","6472","5734","0","27281",""
+"07-todo-manager","MEDIUM","1","True","True","0","0.0","3714","8858","4690","0","17262",""
+"08-bank-account","MEDIUM","1","True","True","0","0.0","10837","15336","4835","0","31008",""
+"09-url-shortener","MEDIUM","1","True","True","0","0.0","7499","15481","4675","0","27655",""
+"10-inventory-tracker","MEDIUM","1","True","True","0","0.0","8259","40656","6754","0","55669",""
+"11-lru-cache","HARD","1","False","False","0","0.0","0","0","0","0","12283","Invalid JSON from LLM: Unexpected character ('[' (code 91)): was expecting either valid name character (for unquoted name) or double-quote (for quoted) to start field name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 7, column: 3]"
+"12-expr-evaluator","HARD","1","False","False","3","0.0","11818","20487","3508","52720","88545","Tests failed after 3 retries"
+"13-cron-matcher","HARD","1","False","False","0","0.0","0","0","0","0","11261","Invalid JSON from LLM: Unexpected character ('[' (code 91)): was expecting either valid name character (for unquoted name) or double-quote (for quoted) to start field name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 8, column: 3]"
+"14-event-scheduler","HARD","1","True","True","0","0.0","3959","30954","5147","0","40061",""
+"15-rate-limiter","HARD","1","True","True","0","0.0","6105","5834","4931","0","16872",""

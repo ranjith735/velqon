@@ -1,0 +1,115 @@
+services:
+  mongo:
+    image: mongo:7
+    command: ["--auth"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - app_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  sandbox:
+    build:
+      context: ./sandbox
+    environment:
+      SANDBOX_AUTH_TOKEN: ${SANDBOX_AUTH_TOKEN}
+      SANDBOX_TIMEOUT_SECONDS: ${SANDBOX_TIMEOUT_SECONDS:-120}
+      SANDBOX_MAX_CONCURRENT: 2
+      SANDBOX_WORKSPACES_ROOT: /var/velqon/workspaces
+    volumes:
+      - sandbox_workspaces:/var/velqon/workspaces
+    read_only: true
+    tmpfs:
+      - /tmp/velqon-sandbox:rw,nosuid,nodev,size=512m
+      - /tmp:rw,nosuid,nodev,size=128m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1024m
+    cpus: 1.0
+    pids_limit: 128
+    networks:
+      - sandbox_net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8090/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  sandbox-proxy:
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    volumes:
+      - ./sandbox/nginx.conf:/etc/nginx/nginx.conf:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=16m,uid=101,gid=101
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    cpus: 0.25
+    networks:
+      - app_net
+      - sandbox_net
+    depends_on:
+      sandbox:
+        condition: service_healthy
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATA_MONGODB_URI: ${MONGODB_URI}
+      JWT_SECRET: ${JWT_SECRET}
+      JAVA_TOOL_OPTIONS: "-Djava.net.preferIPv4Stack=true"
+      SANDBOX_URL: http://sandbox-proxy:8090
+      SANDBOX_AUTH_TOKEN: ${SANDBOX_AUTH_TOKEN}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-4-20250514}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      SANDBOX_ROOT: ${SANDBOX_ROOT:-/tmp/velqon-sandbox}
+      MAX_DEBUG_RETRIES: ${MAX_DEBUG_RETRIES:-3}
+    networks:
+      - app_net
+    depends_on:
+      mongo:
+        condition: service_healthy
+      sandbox-proxy:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8080
+    networks:
+      - app_net
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
+  sandbox_workspaces:
+
+networks:
+  app_net:
+    driver: bridge
+  sandbox_net:
+    driver: bridge
+    internal: true

@@ -1,0 +1,7 @@
+{
+  "id": "11-lru-cache",
+  "difficulty": "HARD",
+  "name": "lru-cache",
+  "requirement": "Build a Java 21 Maven thread-safe LruCache<K, V> with configurable capacity, get, put, size, and eviction listener callback, in O(1) average time, with JUnit 5 tests.",
+  "expectedBehavior": "Evicts least-recently-used entry when capacity is exceeded, updates recency on get/put, and invokes listener."
+}

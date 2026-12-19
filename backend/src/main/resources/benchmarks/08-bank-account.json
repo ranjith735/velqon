@@ -1,0 +1,7 @@
+{
+  "id": "08-bank-account",
+  "difficulty": "MEDIUM",
+  "name": "bank-account-ledger",
+  "requirement": "Build a Java 21 Maven BankAccount and TransferService supporting deposit, withdraw, transfer between accounts, and transaction history, preventing overdrafts and negative amounts, with JUnit 5 tests.",
+  "expectedBehavior": "Atomic transfers fail cleanly on insufficient funds without mutating either account balance."
+}

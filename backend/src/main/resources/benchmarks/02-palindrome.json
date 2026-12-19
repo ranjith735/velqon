@@ -1,0 +1,7 @@
+{
+  "id": "02-palindrome",
+  "difficulty": "EASY",
+  "name": "palindrome-checker",
+  "requirement": "Build a Java 21 Maven StringUtil class with isPalindrome(String) ignoring case and non-alphanumeric characters, plus countVowels(String), with JUnit 5 tests.",
+  "expectedBehavior": "Handles null/empty strings, punctuation, mixed case, and counts vowels accurately."
+}

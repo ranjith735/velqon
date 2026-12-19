@@ -1,0 +1,7 @@
+{
+  "id": "09-url-shortener",
+  "difficulty": "MEDIUM",
+  "name": "url-shortener-core",
+  "requirement": "Build a Java 21 Maven UrlShortenerService with shorten(String longUrl), resolve(String shortCode), hitCount(String shortCode), and URL validation (http/https only), plus JUnit 5 tests.",
+  "expectedBehavior": "Generates deterministic or unique short codes, tracks redirect counts, and rejects malformed URLs."
+}
