@@ -477,7 +477,12 @@ public class SandboxServer {
             if (totalBytes > MAX_TOTAL_BYTES) {
                 throw new IllegalArgumentException("Workspace payload exceeds size limit");
             }
-            if (target.getParent() != null) Files.createDirectories(target.getParent());
+            if (target.getParent() != null) {
+                Files.createDirectories(target.getParent());
+                if (!target.getParent().toRealPath().startsWith(workDir.toRealPath())) {
+                    throw new IllegalArgumentException("Parent directory escapes workspace: " + file.path);
+                }
+            }
             Files.write(target, contentBytes);
         }
     }

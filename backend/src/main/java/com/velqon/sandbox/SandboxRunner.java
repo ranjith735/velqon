@@ -26,6 +26,9 @@ import java.util.Set;
 public class SandboxRunner {
 
     private static final Set<String> ALLOWED_EXECUTABLES = Set.of("mvn", "npm", "gradle");
+    private static final HttpClient PROXY_CLIENT = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(5))
+            .build();
 
     private final VelqonProperties properties;
     private final ObjectMapper objectMapper;
@@ -306,7 +309,6 @@ public class SandboxRunner {
         String cleanSub = (subPath == null || subPath.isBlank()) ? "/" : (subPath.startsWith("/") ? subPath : "/" + subPath);
         String target = sandboxUrl + "/preview/proxy/" + projectId + cleanSub + (query != null && !query.isBlank() ? "?" + query : "");
         try {
-            HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
             HttpRequest.Builder rb = HttpRequest.newBuilder(URI.create(target))
                     .timeout(Duration.ofSeconds(15))
                     .header("X-Sandbox-Token", authToken);
@@ -319,7 +321,7 @@ public class SandboxRunner {
             } else {
                 rb.method(m, HttpRequest.BodyPublishers.noBody());
             }
-            HttpResponse<byte[]> resp = client.send(rb.build(), HttpResponse.BodyHandlers.ofByteArray());
+            HttpResponse<byte[]> resp = PROXY_CLIENT.send(rb.build(), HttpResponse.BodyHandlers.ofByteArray());
             String ct = resp.headers().firstValue("Content-Type").orElse("text/html; charset=utf-8");
             return new ProxyResponse(resp.statusCode(), ct, resp.body() == null ? new byte[0] : resp.body());
         } catch (Exception e) {

@@ -38,7 +38,7 @@ public class AuthController {
 
     @PostMapping("/register")
     public AuthResponse register(@RequestBody RegisterRequest request) {
-        if (request.username() == null || request.username().isBlank() ||
+        if (request == null || request.username() == null || request.username().isBlank() ||
             request.password() == null || request.password().length() < 6) {
             throw new IllegalArgumentException("Username and password (min 6 chars) are required.");
         }
@@ -53,12 +53,7 @@ public class AuthController {
         user.setTokenLimit(properties.getSecurity().getDefaultTokenLimit());
         user.setDailyTokenLimit(properties.getSecurity().getDailyTokenLimit());
         UserDocument saved = userRepository.save(user);
-
-        ContextStoreService.DailyTokenBudgetStatus budget = contextStoreService.getDailyTokenBudgetStatus(saved);
-        String token = jwtService.generateToken(saved.getId(), saved.getUsername(), saved.getRole());
-        return new AuthResponse(token, saved.getUsername(), saved.getTokensUsed(), saved.getTokenLimit(),
-                budget.dailyTokensUsed(), budget.dailyTokensReserved(), budget.dailyTokenLimit(),
-                budget.budgetDateIst(), budget.nextResetAt());
+        return buildAuthResponse(saved);
     }
 
     @PostMapping("/login")
@@ -72,6 +67,10 @@ public class AuthController {
         if (user.getPasswordHash() == null || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new IllegalArgumentException("Invalid username or password.");
         }
+        return buildAuthResponse(user);
+    }
+
+    private AuthResponse buildAuthResponse(UserDocument user) {
         ContextStoreService.DailyTokenBudgetStatus budget = contextStoreService.getDailyTokenBudgetStatus(user);
         String token = jwtService.generateToken(user.getId(), user.getUsername(), user.getRole());
         return new AuthResponse(token, user.getUsername(), user.getTokensUsed(), user.getTokenLimit(),

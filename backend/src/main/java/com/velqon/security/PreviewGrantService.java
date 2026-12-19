@@ -13,8 +13,12 @@ public class PreviewGrantService {
     private final ConcurrentHashMap<String, PreviewGrant> grants = new ConcurrentHashMap<>();
 
     public String issueGrant(String projectId, String username, long ttlSeconds) {
+        Instant now = Instant.now();
+        if (grants.size() > 1000) {
+            grants.entrySet().removeIf(e -> !e.getValue().expiresAt().isAfter(now));
+        }
         String token = UUID.randomUUID().toString();
-        grants.put(token, new PreviewGrant(projectId, username, Instant.now().plusSeconds(ttlSeconds)));
+        grants.put(token, new PreviewGrant(projectId, username, now.plusSeconds(ttlSeconds)));
         return token;
     }
 
@@ -23,7 +27,14 @@ public class PreviewGrantService {
             return Optional.empty();
         }
         PreviewGrant grant = grants.get(token);
-        if (grant == null || !projectId.equals(grant.projectId()) || !grant.expiresAt().isAfter(Instant.now())) {
+        if (grant == null) {
+            return Optional.empty();
+        }
+        if (!grant.expiresAt().isAfter(Instant.now())) {
+            grants.remove(token, grant);
+            return Optional.empty();
+        }
+        if (!projectId.equals(grant.projectId())) {
             return Optional.empty();
         }
         return Optional.of(grant);

@@ -489,11 +489,6 @@ public class PipelineService {
         gate.setUpdatedAt(Instant.now());
     }
 
-    private String normalizeErrorSignature(String trimmedOutput) {
-        if (trimmedOutput == null) return "";
-        return trimmedOutput.replaceAll("\\s+", " ").trim();
-    }
-
     private boolean hasMaterialFileChanges(List<GeneratedFile> existing, List<GeneratedFile> proposed) {
         if (proposed == null || proposed.isEmpty()) {
             return false;
