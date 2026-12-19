@@ -1,0 +1,7 @@
+{
+  "id": "14-event-scheduler",
+  "difficulty": "HARD",
+  "name": "meeting-room-scheduler",
+  "requirement": "Build a Java 21 Maven MeetingScheduler managing rooms and time intervals (LocalDateTime start, end), supporting book, cancel, findAvailableRooms, and conflict detection, with JUnit 5 tests.",
+  "expectedBehavior": "Detects overlapping intervals (allowing back-to-back bookings where end == next start) and frees slots on cancel."
+}

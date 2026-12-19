@@ -1,0 +1,31 @@
+﻿{
+    "totalBenchmarks":  1,
+    "k":  1,
+    "firstAttemptPassRate":  0.0,
+    "passRateAfterRetries":  0.0,
+    "passAtK":  0.0,
+    "avgRetriesNeeded":  3.0,
+    "avgCoveragePercent":  0.0,
+    "avgAnalyzeMs":  16663.0,
+    "avgGenerateMs":  72803.0,
+    "avgTestMs":  3572.0,
+    "avgDebugMs":  108505.0,
+    "results":  [
+                    {
+                        "id":  "13-cron-matcher",
+                        "difficulty":  "HARD",
+                        "name":  "simple-cron-matcher",
+                        "attempt":  1,
+                        "firstAttemptPassed":  false,
+                        "passedAfterRetries":  false,
+                        "retriesUsed":  3,
+                        "coveragePercent":  0.0,
+                        "analyzeMs":  16663,
+                        "generateMs":  72803,
+                        "testMs":  3572,
+                        "debugMs":  108505,
+                        "totalMs":  201554,
+                        "failureReason":  "Tests failed after 3 retries"
+                    }
+                ]
+}

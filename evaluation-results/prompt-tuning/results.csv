@@ -1,0 +1,4 @@
+﻿"id","difficulty","attempt","firstAttemptPassed","passedAfterRetries","retriesUsed","coveragePercent","analyzeMs","generateMs","testMs","debugMs","totalMs","failureReason"
+"11-lru-cache","HARD","1","True","True","0","0.0","7991","32152","20203","0","60348",""
+"12-expr-evaluator","HARD","1","False","True","1","0.0","5580","20816","3514","16187","46099",""
+"13-cron-matcher","HARD","1","False","True","1","0.0","12769","14760","3173","20069","50773",""

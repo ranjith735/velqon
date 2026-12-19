@@ -1,0 +1,7 @@
+{
+  "id": "12-expr-evaluator",
+  "difficulty": "HARD",
+  "name": "math-expression-evaluator",
+  "requirement": "Build a Java 21 Maven arithmetic expression evaluator supporting +, -, *, /, parentheses, unary minus, and operator precedence using Shunting-Yard or recursive descent, with JUnit 5 tests.",
+  "expectedBehavior": "Evaluates nested parentheses and operator precedence accurately and throws IllegalArgumentException on syntax errors or division by zero."
+}

@@ -1,0 +1,67 @@
+﻿"id","difficulty","attempt","firstAttemptPassed","passedAfterRetries","retriesUsed","coveragePercent","analyzeMs","generateMs","testMs","debugMs","totalMs","failureReason"
+"01-calculator","EASY","1","False","True","2","0.0","24569","37072","3084","143104","207837",""
+"02-palindrome","EASY","1","True","True","0","0.0","11819","3569","6188","0","21577",""
+"03-temperature-converter","EASY","1","True","True","0","0.0","6189","30298","4646","0","41133",""
+"04-password-validator","EASY","1","False","False","0","0.0","9792","0","0","0","22143","Gemini API error (503): {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+"
+"05-stack-queue","EASY","1","False","False","0","0.0","0","0","0","0","3025","Invalid JSON from LLM: Unexpected character ('[' (code 91)): was expecting either valid name character (for unquoted name) or double-quote (for quoted) to start field name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 7, column: 3]"
+"06-shopping-cart","MEDIUM","1","False","False","0","0.0","0","0","0","0","5423","Gemini API error (503): {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+"
+"07-todo-manager","MEDIUM","1","False","False","0","0.0","10485","0","0","0","25310","Gemini API error (503): {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+"
+"08-bank-account","MEDIUM","1","False","False","0","0.0","3713","0","0","0","13550","Invalid JSON from LLM: Unexpected end-of-input: was expecting closing quote for a string value
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 26, column: 5269]"
+"09-url-shortener","MEDIUM","1","True","True","0","0.0","13005","7378","5762","0","26146",""
+"10-inventory-tracker","MEDIUM","1","False","False","0","0.0","2140","0","0","0","14574","Gemini API error (503): {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+"
+"11-lru-cache","HARD","1","True","True","0","0.0","1221","14410","4829","0","20462",""
+"12-expr-evaluator","HARD","1","True","True","0","0.0","5566","15616","4986","0","26169",""
+"13-cron-matcher","HARD","1","False","False","0","0.0","0","0","0","0","3553","Gemini API error (503): {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+"
+"14-event-scheduler","HARD","1","False","False","0","0.0","10728","0","0","0","17286","Gemini API error (503): {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+"
+"15-rate-limiter","HARD","1","False","False","0","0.0","7033","0","0","0","21606","Gemini API error (503): {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+"

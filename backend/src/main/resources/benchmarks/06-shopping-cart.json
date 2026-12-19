@@ -1,0 +1,7 @@
+{
+  "id": "06-shopping-cart",
+  "difficulty": "MEDIUM",
+  "name": "shopping-cart-service",
+  "requirement": "Build a Java 21 Maven shopping cart service with Item(id, name, price, quantity), CartService supporting addItem, removeItem, updateQuantity, applyDiscountPercent, and getTotal, plus JUnit 5 unit tests covering edge cases.",
+  "expectedBehavior": "Merges duplicate item IDs, rejects negative prices/quantities or invalid discounts, and computes discounted total."
+}

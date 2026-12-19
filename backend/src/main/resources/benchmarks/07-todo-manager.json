@@ -1,0 +1,7 @@
+{
+  "id": "07-todo-manager",
+  "difficulty": "MEDIUM",
+  "name": "todo-manager",
+  "requirement": "Build a Java 21 Maven TodoManager supporting createTask, completeTask, deleteTask, listByPriority, and searchByKeyword with Priority enum (LOW, MEDIUM, HIGH) and JUnit 5 tests.",
+  "expectedBehavior": "Tracks task completion, filters by priority, searches case-insensitively, and throws on unknown IDs."
+}

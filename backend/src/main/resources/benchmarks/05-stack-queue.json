@@ -1,0 +1,7 @@
+{
+  "id": "05-stack-queue",
+  "difficulty": "EASY",
+  "name": "generic-stack",
+  "requirement": "Build a Java 21 Maven generic BoundedStack<T> with push, pop, peek, isEmpty, isFull, and size, throwing IllegalStateException on overflow/underflow, plus JUnit 5 tests.",
+  "expectedBehavior": "Enforces LIFO order, capacity bounds, and throws IllegalStateException on empty pop/peek or full push."
+}

@@ -1,0 +1,37 @@
+﻿"id","difficulty","attempt","firstAttemptPassed","passedAfterRetries","retriesUsed","coveragePercent","analyzeMs","generateMs","testMs","debugMs","totalMs","failureReason"
+"01-calculator","EASY","1","True","True","0","0.0","9512","11925","14529","0","35968",""
+"02-palindrome","EASY","1","False","False","0","0.0","9987","0","0","0","38293","Gemini API error (503): {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+"
+"03-temperature-converter","EASY","1","True","True","0","0.0","10123","6166","4457","0","20746",""
+"04-password-validator","EASY","1","False","True","3","0.0","1626","10558","2527","48515","63226",""
+"05-stack-queue","EASY","1","True","True","0","0.0","4487","14821","5281","0","24589",""
+"06-shopping-cart","MEDIUM","1","True","True","0","0.0","1387","23779","4160","0","29327",""
+"07-todo-manager","MEDIUM","1","False","False","0","0.0","12958","0","0","0","50635","Gemini API error (503): {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+"
+"08-bank-account","MEDIUM","1","True","True","0","0.0","1843","13378","5151","0","20374",""
+"09-url-shortener","MEDIUM","1","True","True","0","0.0","6015","8435","5223","0","19673",""
+"10-inventory-tracker","MEDIUM","1","False","True","1","0.0","1412","17244","3962","66556","89174",""
+"11-lru-cache","HARD","1","False","False","0","0.0","1436","0","0","0","36934","Gemini API error (503): {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+"
+"12-expr-evaluator","HARD","1","False","True","2","0.0","5126","16553","4163","78036","103878",""
+"13-cron-matcher","HARD","1","False","False","3","0.0","10536","51408","3636","104567","170159","Tests failed after 3 retries"
+"14-event-scheduler","HARD","1","False","False","3","0.0","3877","12655","4774","72401","93709","Tests failed after 3 retries"
+"15-rate-limiter","HARD","1","False","True","1","0.0","11639","36214","5179","43566","96600",""

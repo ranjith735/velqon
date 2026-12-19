@@ -1,0 +1,63 @@
+﻿{
+    "totalBenchmarks":  3,
+    "k":  1,
+    "firstAttemptPassRate":  0.3333333333333333,
+    "passRateAfterRetries":  1.0,
+    "passAtK":  1.0,
+    "avgRetriesNeeded":  0.6666666666666666,
+    "avgCoveragePercent":  0.0,
+    "avgAnalyzeMs":  8780.0,
+    "avgGenerateMs":  22576.0,
+    "avgTestMs":  8963.333333333334,
+    "avgDebugMs":  12085.333333333334,
+    "results":  [
+                    {
+                        "id":  "11-lru-cache",
+                        "difficulty":  "HARD",
+                        "name":  "lru-cache",
+                        "attempt":  1,
+                        "firstAttemptPassed":  true,
+                        "passedAfterRetries":  true,
+                        "retriesUsed":  0,
+                        "coveragePercent":  0.0,
+                        "analyzeMs":  7991,
+                        "generateMs":  32152,
+                        "testMs":  20203,
+                        "debugMs":  0,
+                        "totalMs":  60348,
+                        "failureReason":  ""
+                    },
+                    {
+                        "id":  "12-expr-evaluator",
+                        "difficulty":  "HARD",
+                        "name":  "math-expression-evaluator",
+                        "attempt":  1,
+                        "firstAttemptPassed":  false,
+                        "passedAfterRetries":  true,
+                        "retriesUsed":  1,
+                        "coveragePercent":  0.0,
+                        "analyzeMs":  5580,
+                        "generateMs":  20816,
+                        "testMs":  3514,
+                        "debugMs":  16187,
+                        "totalMs":  46099,
+                        "failureReason":  ""
+                    },
+                    {
+                        "id":  "13-cron-matcher",
+                        "difficulty":  "HARD",
+                        "name":  "simple-cron-matcher",
+                        "attempt":  1,
+                        "firstAttemptPassed":  false,
+                        "passedAfterRetries":  true,
+                        "retriesUsed":  1,
+                        "coveragePercent":  0.0,
+                        "analyzeMs":  12769,
+                        "generateMs":  14760,
+                        "testMs":  3173,
+                        "debugMs":  20069,
+                        "totalMs":  50773,
+                        "failureReason":  ""
+                    }
+                ]
+}

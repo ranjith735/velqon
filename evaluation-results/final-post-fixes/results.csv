@@ -1,0 +1,31 @@
+﻿"id","difficulty","attempt","firstAttemptPassed","passedAfterRetries","retriesUsed","coveragePercent","analyzeMs","generateMs","testMs","debugMs","totalMs","failureReason"
+"01-calculator","EASY","1","True","True","0","0.0","10040","28668","11823","0","50532",""
+"02-palindrome","EASY","1","False","True","2","0.0","102950","17061","5268","82463","207743",""
+"03-temperature-converter","EASY","1","False","False","0","0.0","7527","0","0","0","103620","Gemini API error (503): {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+"
+"04-password-validator","EASY","1","True","True","0","0.0","157885","17786","4835","0","180510",""
+"05-stack-queue","EASY","1","True","True","0","0.0","26388","10904","4109","0","41402",""
+"06-shopping-cart","MEDIUM","1","True","True","0","0.0","36486","71596","5129","0","113211",""
+"07-todo-manager","MEDIUM","1","True","True","0","0.0","9514","47194","5198","0","61908",""
+"08-bank-account","MEDIUM","1","True","True","0","0.0","9583","22349","4534","0","36467",""
+"09-url-shortener","MEDIUM","1","True","True","0","0.0","9054","37685","4871","0","51611",""
+"10-inventory-tracker","MEDIUM","1","False","False","0","0.0","8346","0","0","0","22437","Invalid JSON from LLM: Unexpected character ('S' (code 83)): was expecting comma to separate Object entries
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 18, column: 2289]"
+"11-lru-cache","HARD","1","True","True","0","0.0","3593","74227","6495","0","84316",""
+"12-expr-evaluator","HARD","1","False","True","1","0.0","8844","66868","6579","14475","96767",""
+"13-cron-matcher","HARD","1","False","True","2","0.0","64748","15964","4823","80411","165949",""
+"14-event-scheduler","HARD","1","False","False","0","0.0","13261","0","0","0","73175","Gemini API error (503): {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+"
+"15-rate-limiter","HARD","1","True","True","0","0.0","10335","14141","5954","0","30431",""

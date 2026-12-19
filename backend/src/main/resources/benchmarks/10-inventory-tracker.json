@@ -1,0 +1,7 @@
+{
+  "id": "10-inventory-tracker",
+  "difficulty": "MEDIUM",
+  "name": "inventory-tracker",
+  "requirement": "Build a Java 21 Maven InventoryService managing SKU stock levels, reserveStock, releaseStock, lowStockAlerts(int threshold), and restock, with JUnit 5 tests.",
+  "expectedBehavior": "Prevents over-reservation, restores stock on release, and returns SKUs below threshold."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "15-rate-limiter",
+  "difficulty": "HARD",
+  "name": "token-bucket-rate-limiter",
+  "requirement": "Build a Java 21 Maven TokenBucketRateLimiter using an injectable Clock/NanoTimeSupplier for deterministic testing, supporting per-key limits, refill rate, tryAcquire, and availableTokens, with JUnit 5 tests.",
+  "expectedBehavior": "Enforces burst capacity, refills tokens proportionally over elapsed time, and isolates keys."
+}
